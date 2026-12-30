@@ -50,7 +50,6 @@ function NavLinks({ pathname }: { pathname: string }) {
   return (
     <>
       <Link href="/" className={linkClass(pathname === "/")}>HOME</Link>
-      <Link href="/cv" className={linkClass(pathname.startsWith("/cv"))}>CV</Link>
       <Link href="/bio" className={linkClass(pathname.startsWith("/bio"))}>BIO</Link>
       <Link href="/publications" className={linkClass(pathname.startsWith("/publications"))}>PUBLICATIONS</Link>
       {/* <Link href="/blog" className={linkClass(pathname.startsWith("/blog"))}>BLOG</Link> */}

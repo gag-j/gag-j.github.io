@@ -8,12 +8,11 @@ dist = root / 'dist'
 for asset in ['style.css', 'theme.js', 'portrait.jpg']:
  shutil.copyfile(root / asset, dist / asset)
 theme_init = (root / 'content/theme-init.js').read_text()
-cv = 'https://drive.google.com/file/d/11fC3_yT_D9idYbdLQEmR9TnzYQP7Sdbz/view'
 
 def page(title, body, prefix='', active='home', description='Gagan Jain works on reinforcement learning environments, model post-training, and efficient generative models.'):
  links = [('home','Home','index.html'),('research','Research','research.html'),('background','Background','background.html'),('service','Service','service.html'),('writing','Writing','writing/index.html')]
  nav = ''.join(f'<a href="{prefix}{url}"'+(' aria-current="page"' if key == active else '')+f'>{label}</a>' for key,label,url in links)
- return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><script>{theme_init}</script><script src="{prefix}theme.js" defer></script><meta name="description" content="{html.escape(description,quote=True)}"><link rel="stylesheet" href="{prefix}style.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%234654a3'/%3E%3Ctext x='10' y='44' font-family='Georgia' font-size='34' fill='white'%3EGJ%3C/text%3E%3C/svg%3E"></head><body><a class="skip" href="#main">Skip to content</a><div class="shell"><header class="top"><a class="brand" href="{prefix}index.html">Gagan Jain</a><nav class="nav" aria-label="Main navigation">{nav}<a href="{cv}">CV</a><button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">Dark theme</button></nav></header>{body}<footer class="footer"><span>© 2026 Gagan Jain</span><span><a href="mailto:gaganjain1582@gmail.com">Email</a> · <a href="https://github.com/gag-j">GitHub</a> · <a href="https://medium.com/@gaganjain1582">Medium</a></span></footer></div></body></html>'''
+ return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><script>{theme_init}</script><script src="{prefix}theme.js" defer></script><meta name="description" content="{html.escape(description,quote=True)}"><link rel="stylesheet" href="{prefix}style.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%234654a3'/%3E%3Ctext x='10' y='44' font-family='Georgia' font-size='34' fill='white'%3EGJ%3C/text%3E%3C/svg%3E"></head><body><a class="skip" href="#main">Skip to content</a><div class="shell"><header class="top"><a class="brand" href="{prefix}index.html">Gagan Jain</a><nav class="nav" aria-label="Main navigation">{nav}<button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">Dark theme</button></nav></header>{body}<footer class="footer"><span>© 2026 Gagan Jain</span><span><a href="mailto:gaganjain1582@gmail.com">Email</a> · <a href="https://github.com/gag-j">GitHub</a> · <a href="https://medium.com/@gaganjain1582">Medium</a></span></footer></div></body></html>'''
 
 def heading(number, title, intro=''):
  return f'<header class="page-heading"><p class="eyebrow">{number} / Gagan Jain</p><h1>{title}</h1>'+ (f'<p>{intro}</p>' if intro else '')+'</header>'
@@ -77,6 +76,6 @@ for article in (dist/'writing').glob('*.html'):
 print('Built Home, Research, Background, Service, Writing, and four essays.')
 
 # Keep established URLs working after the redesign.
-for old, target in {'bio':'background.html', 'cv':cv, 'publications':'research.html', 'blog':'writing/index.html'}.items():
+for old, target in {'bio':'background.html', 'publications':'research.html', 'blog':'writing/index.html'}.items():
  escaped=html.escape(target, quote=True)
  (dist/f'{old}.html').write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={escaped}"><link rel="canonical" href="{escaped}"><title>Page moved — Gagan Jain</title></head><body><p>This page has moved. <a href="{escaped}">Continue here</a>.</p></body></html>')
